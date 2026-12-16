@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ModMetaData>
+  <name>MANA ODYSSEY — Three Affinity Limit</name>
+  <author>Custom compatibility patch</author>
+  <packageId>Custom.ManaOdyssey.ThreeAffinityLimit</packageId>
+  <modVersion>1.0.0</modVersion>
+  <supportedVersions><li>1.6</li></supportedVersions>
+  <description>Limits each mage to at most two non-Mana affinities. Mana remains available as the base affinity, so the total is Mana plus up to two selected affinities.</description>
+  <modDependencies>
+    <li><packageId>brrainz.harmony</packageId><displayName>Harmony</displayName></li>
+    <li><packageId>JellyCreative.AManaOdyssey</packageId><displayName>MANA ODYSSEY</displayName></li>
+  </modDependencies>
+  <loadAfter><li>brrainz.harmony</li><li>JellyCreative.AManaOdyssey</li></loadAfter>
+</ModMetaData>
