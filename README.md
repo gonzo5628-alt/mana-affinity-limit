@@ -1,18 +1,26 @@
-# MANA ODYSSEY — Three Affinity Limit + 900 Mana Cap
+# MANA ODYSSEY — Unified Balance Patch 1.2.0
 
-A RimWorld 1.6 compatibility patch for MANA ODYSSEY.
+A single RimWorld 1.6 compatibility patch for MANA ODYSSEY.
 
-## Behaviour
-- The Mana tree remains available and does not consume an affinity slot.
-- A pawn can have at most **two non-Mana affinities** (Mana + up to two selected affinities).
-- Lower vanilla affinity slot counts are preserved.
-- The final maximum mana reserve returned by `CompManaCore.MaxMana` is capped at **900**.
-- Spell costs and mana regeneration are not modified.
+## Affinities
+- Mana remains the free base affinity.
+- A pawn may have at most **two additional non-Mana affinities**.
+- Any lower capacity already calculated by MANA ODYSSEY is preserved.
 
-## Build
-Every push and manual workflow run builds the mod on a Windows GitHub Actions runner. The workflow compiles against a minimal compile-time Assembly-CSharp stub; the stub is **not included** in the released mod. Harmony is restored from NuGet and is not bundled because the game loads the Harmony mod separately.
+## Spell mana costs
+- Ordinary tiers (Novice, Adept, Expert, Saint): **1.5×** base mana cost.
+- God tier: **0.9×** base mana cost (10% cheaper).
+- King and Emperor tiers: unchanged.
+- The patch scales the resolved spell mana cost after MANA ODYSSEY's regular mana-cost stat factors are calculated.
+- Mana regeneration is unchanged.
 
-Download the ZIP from the successful Actions run's Artifacts section, extract the contained mod folder into `RimWorld/Mods`, and load it after Harmony and MANA ODYSSEY.
+## Mana reserve
+- No maximum mana reserve cap is imposed by this patch. The previous 900 cap has been removed.
 
-## Compatibility
-Designed for RimWorld 1.6 and MANA ODYSSEY versions exposing `ManaOdyssey.Core.CompManaCore.AffinitySlots` and `MaxMana`. The latter was confirmed in the supplied AManaOdyssey assembly to return a floating-point value. The mod logs an error if either target cannot be found.
+## Build and install
+Pushes and manual workflow runs build the mod on a Windows GitHub Actions runner. The workflow compiles against a minimal compile-time Assembly-CSharp stub; the stub is **not packaged**. Harmony is restored from NuGet and is not bundled because RimWorld loads Harmony separately.
+
+Download the ZIP artifact from a successful Actions run, extract the contained mod folder into `RimWorld/Mods`, and load it after Harmony and MANA ODYSSEY. Use only one copy/version of this custom patch at a time because its package ID is kept stable for save compatibility.
+
+## Compatibility and diagnostics
+Designed for RimWorld 1.6 and MANA ODYSSEY versions exposing `ManaOdyssey.Core.CompManaCore.AffinitySlots`, `ManaOdyssey.SpellDef` and a compatible `ManaCostOf` method. At startup, the mod logs the cost method(s) it patches. If no compatible method is found, the log reports that spell costs were not changed.
