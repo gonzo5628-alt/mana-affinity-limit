@@ -1,11 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <ModMetaData>
-  <name>MANA ODYSSEY — Three Affinity Limit</name>
+  <name>MANA ODYSSEY — Three Affinity Limit + 900 Mana Cap</name>
   <author>Custom compatibility patch</author>
   <packageId>Custom.ManaOdyssey.ThreeAffinityLimit</packageId>
-  <modVersion>1.0.0</modVersion>
+  <modVersion>1.1.0</modVersion>
   <supportedVersions><li>1.6</li></supportedVersions>
-  <description>Limits each mage to at most two non-Mana affinities. Mana remains available as the base affinity, so the total is Mana plus up to two selected affinities.</description>
+  <description>Limits each mage to at most two non-Mana affinities and caps the maximum mana reserve at 900. Mana remains available as the base affinity. Spell costs and mana regeneration are not changed.</description>
   <modDependencies>
     <li><packageId>brrainz.harmony</packageId><displayName>Harmony</displayName></li>
     <li><packageId>JellyCreative.AManaOdyssey</packageId><displayName>MANA ODYSSEY</displayName></li>
