@@ -2,7 +2,7 @@ name: Build MANA ODYSSEY Unified Balance Patch
 
 on:
   push:
-    branches: [ main, legacy-v1.0-with-900-cap ]
+    branches: [ main ]
   workflow_dispatch:
 
 permissions:
@@ -30,14 +30,16 @@ jobs:
           $mod = "dist/MANA_ODYSSEY_Unified_Balance_Patch"
           New-Item -ItemType Directory -Force "$mod/About" | Out-Null
           New-Item -ItemType Directory -Force "$mod/1.6/Assemblies" | Out-Null
+          New-Item -ItemType Directory -Force "$mod/1.6/Patches" | Out-Null
           Copy-Item "About/About.xml" "$mod/About/About.xml"
           Copy-Item "LoadFolders.xml" "$mod/LoadFolders.xml"
+          Copy-Item "Patches/ManaSpentDuration.xml" "$mod/1.6/Patches/ManaSpentDuration.xml"
           Copy-Item "bin/Release/net472/ManaOdysseyThreeAffinityLimit.dll" "$mod/1.6/Assemblies/"
-          Compress-Archive -Path $mod -DestinationPath "MANA_ODYSSEY_Unified_Balance_Patch_v1.2.0.zip" -Force
+          Compress-Archive -Path $mod -DestinationPath "MANA_ODYSSEY_Unified_Balance_Patch_v1.3.0.zip" -Force
 
       - name: Upload installable ZIP
         uses: actions/upload-artifact@v4
         with:
-          name: MANA_ODYSSEY_Unified_Balance_Patch_v1.2.0
-          path: MANA_ODYSSEY_Unified_Balance_Patch_v1.2.0.zip
+          name: MANA_ODYSSEY_Unified_Balance_Patch_v1.3.0
+          path: MANA_ODYSSEY_Unified_Balance_Patch_v1.3.0.zip
           if-no-files-found: error
