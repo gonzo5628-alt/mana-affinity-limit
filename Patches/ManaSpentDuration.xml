@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+  <!-- MANA ODYSSEY: extend the post-Mana-Unbound full mana exhaustion debuff
+       from 30 seconds (1800 ticks) to five in-game minutes (18000 ticks). -->
+  <Operation Class="PatchOperationReplace">
+    <success>Always</success>
+    <xpath>/Defs/HediffDef[defName="MO_Mana_Spent"]/comps/li[@Class="HediffCompProperties_Disappears"]/disappearsAfterTicks</xpath>
+    <value>
+      <disappearsAfterTicks>18000</disappearsAfterTicks>
+    </value>
+  </Operation>
+</Patch>
