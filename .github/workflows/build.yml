@@ -1,0 +1,43 @@
+name: Build RimWorld mod
+
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+
+      - name: Set up .NET
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 8.0.x
+
+      - name: Build
+        shell: pwsh
+        run: dotnet build ManaOdysseyThreeAffinityLimit.csproj --configuration Release
+
+      - name: Package mod
+        shell: pwsh
+        run: |
+          $mod = "dist/MANA_ODYSSEY_Three_Affinity_Limit"
+          New-Item -ItemType Directory -Force "$mod/About" | Out-Null
+          New-Item -ItemType Directory -Force "$mod/1.6/Assemblies" | Out-Null
+          Copy-Item "About/About.xml" "$mod/About/About.xml"
+          Copy-Item "LoadFolders.xml" "$mod/LoadFolders.xml"
+          Copy-Item "bin/Release/net472/ManaOdysseyThreeAffinityLimit.dll" "$mod/1.6/Assemblies/"
+          Compress-Archive -Path $mod -DestinationPath "MANA_ODYSSEY_Three_Affinity_Limit.zip" -Force
+
+      - name: Upload installable ZIP
+        uses: actions/upload-artifact@v4
+        with:
+          name: MANA_ODYSSEY_Three_Affinity_Limit
+          path: MANA_ODYSSEY_Three_Affinity_Limit.zip
+          if-no-files-found: error
