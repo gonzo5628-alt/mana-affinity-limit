@@ -2,7 +2,7 @@ name: Build RimWorld mod
 
 on:
   push:
-    branches: [ main ]
+    branches: [ main, legacy-v1.0-with-900-cap ]
   workflow_dispatch:
 
 permissions:
