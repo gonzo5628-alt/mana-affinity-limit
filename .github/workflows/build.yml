@@ -1,8 +1,8 @@
-name: Build RimWorld mod
+name: Build MANA ODYSSEY Unified Balance Patch
 
 on:
   push:
-    branches: [ main ]
+    branches: [ main, legacy-v1.0-with-900-cap ]
   workflow_dispatch:
 
 permissions:
@@ -24,20 +24,20 @@ jobs:
         shell: pwsh
         run: dotnet build ManaOdysseyThreeAffinityLimit.csproj --configuration Release
 
-      - name: Package mod
+      - name: Package unified mod
         shell: pwsh
         run: |
-          $mod = "dist/MANA_ODYSSEY_Three_Affinity_Limit"
+          $mod = "dist/MANA_ODYSSEY_Unified_Balance_Patch"
           New-Item -ItemType Directory -Force "$mod/About" | Out-Null
           New-Item -ItemType Directory -Force "$mod/1.6/Assemblies" | Out-Null
           Copy-Item "About/About.xml" "$mod/About/About.xml"
           Copy-Item "LoadFolders.xml" "$mod/LoadFolders.xml"
           Copy-Item "bin/Release/net472/ManaOdysseyThreeAffinityLimit.dll" "$mod/1.6/Assemblies/"
-          Compress-Archive -Path $mod -DestinationPath "MANA_ODYSSEY_Three_Affinity_Limit.zip" -Force
+          Compress-Archive -Path $mod -DestinationPath "MANA_ODYSSEY_Unified_Balance_Patch_v1.2.0.zip" -Force
 
       - name: Upload installable ZIP
         uses: actions/upload-artifact@v4
         with:
-          name: MANA_ODYSSEY_Three_Affinity_Limit
-          path: MANA_ODYSSEY_Three_Affinity_Limit.zip
+          name: MANA_ODYSSEY_Unified_Balance_Patch_v1.2.0
+          path: MANA_ODYSSEY_Unified_Balance_Patch_v1.2.0.zip
           if-no-files-found: error
